@@ -22,7 +22,7 @@ public class BlockRegistry {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
 
 
-    public static final DeferredBlock<Block> maize_crop = registerBlockNoItem("maize_crop", CropBlock::new, BlockBehaviour.Properties.of().mapColor((statex) -> {return (Integer)statex.getValue(CropBlock.AGE) >= 7 ? MapColor.COLOR_YELLOW : MapColor.PLANT;}).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<Block> maize_crop = registerBlockNoItem("maize_crop", CropBlock::new, BlockBehaviour.Properties.of().mapColor((statex) -> {return (Integer)statex.getValue(CropBlock.AGE) >= 7 ? MapColor.COLOR_YELLOW : MapColor.PLANT;}).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED));
 
 
 

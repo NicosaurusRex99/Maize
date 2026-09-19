@@ -1,27 +1,34 @@
 package nicusha.maize.data;
 
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.*;
-import net.minecraft.world.item.Item;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.ItemLike;
 import nicusha.maize.registry.ItemRegistry;
 
 import static nicusha.maize.MaizeMod.MODID;
 
 public class ModRecipeProvider extends RecipeProvider {
 
-    public ModRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public ModRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, advancementOutput);
     }
 
     @Override
     protected void buildRecipes() {
-        HolderGetter<Item> items = registries.lookupOrThrow(Registries.ITEM);
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ItemRegistry.corn_flour), RecipeCategory.FOOD, CookingBookCategory.FOOD, ItemRegistry.corn_bread.get(), 0.2f, 200).unlockedBy("has_maizeflour", has(ItemRegistry.corn_flour)).save(output, MODID + ":bread_maize_from_smelting");
-        ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, ItemRegistry.corn_flour.get()).requires(ItemRegistry.corn.get(), 2).unlockedBy("has_corn", has(ItemRegistry.corn.get())).save(output, MODID + ":corn_flour_from_shapeless");
-        ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, ItemRegistry.corn_seed.get(), 1).requires(ItemRegistry.corn.get(), 1).unlockedBy("has_corn", has(ItemRegistry.corn.get())).save(output, MODID + ":corn_seed_from_corn");
+        smelting(ItemRegistry.corn_flour, ItemRegistry.corn_bread.get(), RecipeCategory.FOOD, CookingBookCategory.FOOD, 0.2f, 200, "bread_maize_from_smelting");
+        shapeless(ItemRegistry.corn.get(), 2, ItemRegistry.corn_flour.get(), RecipeCategory.MISC, 1, "corn_flour_from_shapeless");
+        shapeless(ItemRegistry.corn.get(), 1, ItemRegistry.corn_seed.get(), RecipeCategory.MISC, 1, "corn_seed_from_corn");
+    }
+
+    private void smelting(ItemLike input, ItemLike result, RecipeCategory category, CookingBookCategory bookCategory, float experience, int cookingTime, String path) {
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(input), category, bookCategory, result, experience, cookingTime).unlockedBy(getHasName(input), has(input)).save(output, MODID + ":" + path);
+    }
+
+    private void shapeless(ItemLike input, int inputCount, ItemLike result, RecipeCategory category, int resultCount, String path) {
+        ShapelessRecipeBuilder.shapeless(items, category, result, resultCount).requires(input, inputCount).unlockedBy(getHasName(input), has(input)).save(output, MODID + ":" + path);
     }
 }

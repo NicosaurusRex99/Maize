@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "maizemod:corn_flour_from_shapeless"
+        "recipes": "maizemod:corn_flour_from_shapeless"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

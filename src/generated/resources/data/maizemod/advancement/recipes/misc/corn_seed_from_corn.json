@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "maizemod:corn_seed_from_corn"
+        "recipes": "maizemod:corn_seed_from_corn"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

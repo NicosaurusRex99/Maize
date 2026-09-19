@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_maizeflour": {
+    "has_corn_flour": {
       "conditions": {
         "items": [
           {
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "maizemod:bread_maize_from_smelting"
+        "recipes": "maizemod:bread_maize_from_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_maizeflour"
+      "has_corn_flour"
     ]
   ],
   "rewards": {
