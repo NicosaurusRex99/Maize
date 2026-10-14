@@ -42,7 +42,7 @@ public class MaizeMod {
         BlockRegistry.BLOCKS.register(bus);
         GlobalLootModifierRegistry.GLM_SERIALIZERS.register(bus);
         tab.register(bus);
-        container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        container.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
 
 
         ItemRegistry.load();
