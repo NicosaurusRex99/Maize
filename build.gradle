@@ -75,6 +75,8 @@ configurations {
 dependencies {
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    compileOnly("net.mezzdev.config:mezz_config-26.4.1-config-api:$mezz_config_version")
+    runtimeOnly("net.mezzdev.config:mezz_config-26.4.1-neoforge:$mezz_config_version")
 //    runtimeOnly "curse.maven:configured-457570:${configured_id}" //Configured
 //    runtimeOnly "curse.maven:just-enough-resources-jer-240630:${jer_id}"
 //    runtimeOnly "curse.maven:jei-worldgen-1509527:${jei_wg_id}"

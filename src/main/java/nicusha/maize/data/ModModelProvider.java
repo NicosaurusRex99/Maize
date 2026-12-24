@@ -14,7 +14,7 @@ import static nicusha.maize.MaizeMod.MODID;
 public class ModModelProvider extends ModelProvider {
 
     public ModModelProvider(PackOutput output) {
-        super(output, MODID);
+        super(output);
     }
 
     @Override

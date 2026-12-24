@@ -3,11 +3,12 @@ package nicusha.maize.registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -22,7 +23,7 @@ public class BlockRegistry {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
 
 
-    public static final DeferredBlock<Block> maize_crop = registerBlockNoItem("maize_crop", CropBlock::new, BlockBehaviour.Properties.of().mapColor((statex) -> {return (Integer)statex.getValue(CropBlock.AGE) >= 7 ? MapColor.COLOR_YELLOW : MapColor.PLANT;}).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED));
+    public static final DeferredBlock<Block> maize_crop = registerBlockNoItem("maize_crop", CropBlock::new, BlockBehaviour.Properties.of().mapColor((statex) -> {return (Integer)statex.getValue(CropBlock.AGE) >= 7 ? MapColor.COLOR_YELLOW : MapColor.PLANT;}).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP).pushReaction(PushReaction.POPPED));
 
 
 
